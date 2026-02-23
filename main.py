@@ -166,10 +166,10 @@ if 'Unnamed: 0' in df.columns:
 
 df['BMI'] = (df['Weight'] * 0.453592) / (df['Height'] * 0.0254) ** 2
 
-# Mostrar DataFrame completo con todas las columnas
-print("\nDataFrame completo con columna BMI:")
+# Muestro el DataFrame completo con todas las columnas
+print("\n completo con columna BMI:")
 print(df.head())
-
+#Clasifico imc
 def categorizar_imc(bmi):
     if bmi < 18.5:
         return 'Bajo peso'
