@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import pandas as pd
 
 #a) Creación de vectores
 a=np.array([3.1 , 1 , -0.5, -3.2, 6])
@@ -126,4 +127,45 @@ plt.legend()
 # Mostramos ambas figuras
 plt.show
 
+#PARTE 2:REPASO PANDAS
+#Creo diccionario
+#notas = {"Juan": 4.5,"Ana": 3.7,"Luis": 5.0,"María": 4.2}
+#creo la función
+def resumen_notas(diccionario_notas):
+    # Convierto diccionario a Serie de Pandas
+    serie_notas = pd.Series(diccionario_notas)
+    
+    # Calculo NOTA(MIN,MAX,MEDIA Y DESVIACIÓN)
+    resumen = pd.Series({
+        'Minimo': serie_notas.min(),
+        'Maximo': serie_notas.max(),
+        'Media': serie_notas.mean(),
+        'Desviacion': serie_notas.std()
+    })
+    
+    return resumen
+notas = {"Juan": 4.5,"Ana": 3.7,"Luis": 5.0,"María": 4.2}
+resumen = resumen_notas(notas)
+resumen=resumen.round(2)
+print(resumen)
 
+#cargo el archivo datos
+ruta = r"C:\Users\sara mejia\OneDrive - Universidad de Antioquia\Documentos\LabBiosenales\Practica1\datos.xlsx"
+df = pd.read_excel(ruta)
+
+#Para mostrar las primeras filas 
+print("Primeras filas: ",df.head())
+ 
+ #Para mostrar las primeras filas 
+print("Primeras filas: ",df.head())
+print("\nÚltimas filas:",df.tail())
+
+#verifico si la columna existe
+if 'Unnamed: 0' in df.columns:
+    df = df.drop(columns=['Unnamed: 0'])#para eliminar la columna indicada
+
+df['BMI'] = (df['Weight'] * 0.453592) / (df['Height'] * 0.0254) ** 2
+
+# Mostrar DataFrame completo con todas las columnas
+print("\nDataFrame completo con columna BMI:")
+print(df.head())
