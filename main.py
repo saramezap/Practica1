@@ -169,3 +169,18 @@ df['BMI'] = (df['Weight'] * 0.453592) / (df['Height'] * 0.0254) ** 2
 # Mostrar DataFrame completo con todas las columnas
 print("\nDataFrame completo con columna BMI:")
 print(df.head())
+
+def categorizar_imc(bmi):
+    if bmi < 18.5:
+        return 'Bajo peso'
+    elif bmi < 25:
+        return 'Normal'
+    elif bmi < 30:
+        return 'Sobrepeso'
+    else:
+        return 'Obesidad'
+
+df['Categoria_IMC'] = df['BMI'].apply(categorizar_imc)
+
+print("\nDataFrame con categorías:")
+print(df[['Weight', 'Height', 'BMI', 'Categoria_IMC']].head())
